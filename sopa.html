@@ -48,7 +48,7 @@
     <div id="resultado" style="margin-top: 20px; font-size: 20px;"></div>
     <button class= "boton" id="volver" onclick="location.href='inicio.html'">Volver al inicio</button>
     <script>
-        const palabras = [ "TENERIFE", "LANZAROTE", "CANARIAS", "TIMANFAYA", "GUANCHE", "GARAJONAY", "FUERTEVENTURA", "ATLÁNTICO"];
+        const palabras = [ "tenerife", "lanzarote", "canarias", "timanfaya", "guanche", "garajonay", "fuerteventura", "atlantico"];
         //const palabras = [ "geiger"];
         /* Las de la sopa serían: 
 * Inventor de el contador Geiger
@@ -60,9 +60,6 @@ Tipo de radiación* Elemento descubierto por Marie Curie llamado en honor a su p
 * Isotopo radiactivo no descubierto por Marie Curie que empieza con "c"*/
         const maxLen   = Math.max(...palabras.map(p => p.length));
         const N = 10;
-        const definiciones = [
-            "Inventor de el contador Geiger"
-        ]
         let matriz = Array.from({ length: N }, () => Array(N).fill(""));
 
         function colocar(palabra) {
@@ -157,21 +154,12 @@ Tipo de radiación* Elemento descubierto por Marie Curie llamado en honor a su p
             }
         });
 
-        function verificar(lista, borrarSiNoCoincide) {
-            const texto = lista.map(c => c.textContent.toLowerCase()).join("");
-            const reverso = texto.split("").reverse().join("");
-            if (palabras.includes(texto) || palabras.includes(reverso)) {
-                lista.forEach(c => c.classList.replace("selected", "found"));
-                return true;
-            }
-            return false;
-        }
-
         tablero.addEventListener("dragstart", e => e.preventDefault());
         let inicio = Date.now();
 
         function verificar(lista, borrarSiNoCoincide) {
             const texto = lista.map(c => c.textContent.toLowerCase()).join("");
+console.log(texto);
             const reverso = texto.split("").reverse().join("");
             if (palabras.includes(texto) || palabras.includes(reverso)) {
                 lista.forEach(c => c.classList.replace("selected", "found"));
