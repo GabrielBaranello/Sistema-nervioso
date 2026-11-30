@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,18 +24,45 @@
             display:none;
             margin-top: 10px;
         }
+        ul {
+            text-align: left;
+        }
     </style>
 </head>
 <body>
-    <h1>🧩 Sopa de Letras Neurosensorial</h1>
-    <h2>Palabras a encontrar: MÉDULA, CEREBRO, CEREBELO, TRONCO, REFLEJO</h2>
+    <h1>🧩 Sopa de Letras geográfica</h1>
+    <h2>Definiciones de las palabras a encontrar:</h2>
+     <b>
+    <ul>
+        <li>Isla donde se encuentra el volcán Teide.</li>
+        <li>Isla canaria conocida por sus extensas playas y sus paisajes áridos.</li>
+        <li>Isla conocida por sus paisajes volcánicos.</li>
+        <li>Océano donde se encuentran las Islas Canarias. </li>
+        <li>Archipiélago español situado en el océano Atlántico.</li>
+        <li>Parque Nacional situado en la isla de La Gomera.</li>
+        <li>Nombre de los antiguos habitantes de Tenerife.</li>
+        <li>Parque Nacional de Lanzarote famoso por sus volcanes.</li>
+    </ul>
+     </b>
     <table id="puzzle"></table>
     <div id="resultado" style="margin-top: 20px; font-size: 20px;"></div>
-    <button class= "boton" id="volver" onclick="location.href='index.html'">Volver al inicio</button>
+    <button class= "boton" id="volver" onclick="location.href='inicio.html'">Volver al inicio</button>
     <script>
-        const palabras = ["medula", "cerebro", "cerebelo", "tronco", "reflejo"];
+        const palabras = [ "TENERIFE", "LANZAROTE", "CANARIAS", "TIMANFAYA", "GUANCHE", "GARAJONAY", "FUERTEVENTURA", "ATLÁNTICO"];
+        //const palabras = [ "geiger"];
+        /* Las de la sopa serían: 
+* Inventor de el contador Geiger
+* Partículas altamente ionizantes emitidas por un cuerpo que en grandes cantidades son dañinas 
+* Tipo de radiación 
+* Otro tipo de radiación 
+* Termino aplicado a los átomos que poseen una cantidad distinta de protones a la de neutrones y que emiten radiación 
+Tipo de radiación* Elemento descubierto por Marie Curie llamado en honor a su país natal
+* Isotopo radiactivo no descubierto por Marie Curie que empieza con "c"*/
         const maxLen   = Math.max(...palabras.map(p => p.length));
         const N = 10;
+        const definiciones = [
+            "Inventor de el contador Geiger"
+        ]
         let matriz = Array.from({ length: N }, () => Array(N).fill(""));
 
         function colocar(palabra) {
@@ -169,4 +195,5 @@ function checkVictoria() {
 }
     </script>
 </body>
+
 </html>

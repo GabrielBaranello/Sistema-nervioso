@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>Neurojuegos</title>
+<title>Grupo Urano</title>
 <style>
     body { font-family: sans-serif; text-align: center; background: #eef; }
     .juego { margin: 2rem auto; }
@@ -11,57 +11,95 @@
 </style>
 </head>
 <body>
-<h1>🧠Ahorcado Sensorial</h1>
+<h1>Ahorcado culinario</h1>
 
-    <p>Adivina las 5 palabras ocultas</p>
+    <p>Adivina las  palabras ocultas</p>
     <canvas id="canvas" width="200" height="250"></canvas><br>
     <input id="letra" maxlength="1" />
     <button onclick="jugar()">Intentar letra</button>
     <p id="palabra"></p>
+    <b>Pista:</b>
+    <p id="pistas"></p>
     <p id="mensaje"></p>
 
 
 <script>
-    const niveles = ['vista', 'oido', 'tacto', 'gusto', 'olfato'];
+function generarEstado(palabra) {
+    return palabra.split('').map(letra =>
+        letra === ' ' ? '   ' : ' _ '
+    );
+}
+    const niveles = ['conejo salmorejo', 'papas arrugadas con mojo', 'sancocho canario'];
+    const pistas = ['conejo marinado durante horas en un adobo para luego freirlo y guisarlo', 'papas caracterizadas por su piel rica en almidon que se arruga al cocinarlas', 'plato tradicional que contiene pescado y tuberculos' ]
     let nivel = 0;
     let palabra = niveles[nivel];
-    let estado = '_'.repeat(palabra.length).split('');
+    let palaba_encoded = palabra;
+    let pista = pistas[nivel]
+    let estado = generarEstado(palabra);
+    let p_lenth = palabra.length;
+console.log(estado);
+document.getElementById("letra").innerText = " ";
     let errores = 0;
+    document.getElementById("pistas").innerText = pista
+    document.getElementById("palabra").innerText = estado.join("");
 
-    document.getElementById("palabra").innerText = estado.join(' ');
+    
 
-    function jugar() {
+function jugar() {
     const entrada = document.getElementById("letra");
-    const letra = entrada.value.toLowerCase();
+    const letra = entrada.value.toLowerCase().trim();
     entrada.value = '';
-    if (!letra || errores >= 5 || estado.join('') === palabra) return;
+
+    if (!letra || errores >= 5 || nivel >= niveles.length) return;
 
     if (palabra.includes(letra)) {
         palabra.split('').forEach((l, i) => {
-        if (l === letra) estado[i] = letra;
+            if (l === letra) {
+                estado[i] = letra;
+            }
         });
     } else {
         errores++;
         dibujar();
     }
-    document.getElementById("palabra").innerText = estado.join(' ');
-    if (estado.join('') === palabra) {
-        document.getElementById("mensaje").innerText = "¡Bien hecho! Pasamos al siguiente sentido.";
+
+    document.getElementById("palabra").innerText = estado.join('');
+
+    // Comprobar si todas las letras fueron descubiertas
+    const completada = palabra.split('').every((l, i) =>
+        l === ' ' || estado[i] === l
+    );
+
+    if (completada) {
+        document.getElementById("mensaje").innerText =
+            "¡Bien hecho! Pasamos a la siguiente palabra.";
+
         setTimeout(() => {
-        errores = 0;
-        nivel++;
-        if (nivel < niveles.length) {
-            palabra = niveles[nivel];
-            estado = '_'.repeat(palabra.length).split('');
-            document.getElementById("palabra").innerText = estado.join(' ');
-            document.getElementById("mensaje").innerText = "";
-            limpiarCanvas();
-        } else {
-            document.getElementById("mensaje").innerText = "🎉 ¡Completaste todos los niveles!";
-        }
+            errores = 0;
+            nivel++;
+
+            if (nivel < niveles.length) {
+                palabra = niveles[nivel];
+                pista = pistas[nivel];
+
+                document.getElementById("pistas").innerText = pista;
+
+                estado = generarEstado(palabra);
+
+                document.getElementById("palabra").innerText =
+                    estado.join('');
+
+                document.getElementById("mensaje").innerText = "";
+
+                limpiarCanvas();
+            } else {
+                document.getElementById("mensaje").innerText =
+                    "🎉 ¡Completaste todos los niveles!";
+            }
         }, 1000);
     }
-    }
+}
+
 
     const ctx = document.getElementById("canvas").getContext("2d");
     function dibujar() {
@@ -121,5 +159,4 @@ ctx.stroke();
 </script>
 </body>
 </html>
-
 
